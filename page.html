@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТехноСфера — компьютерная компания</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__inner">
+        <a href="#" class="logo">💻 ТехноСфера</a>
+        <nav class="nav">
+            <a href="#services">Услуги</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О компании</a>
+            <a href="#order">Заказать</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero__content">
+        <h1>Компьютерная компания «ТехноСфера»</h1>
+        <p>Ремонт, сборка и настройка компьютерной техники</p>
+        <a href="#order" class="btn">Оформить заказ</a>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <div class="container">
+        <h2>Наши услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Ремонт компьютеров</h3>
+                <p>Диагностика и устранение неисправностей любой сложности.</p>
+            </div>
+            <div class="service-card">
+                <h3>Сборка ПК</h3>
+                <p>Подбор комплектующих и сборка под ваши задачи.</p>
+            </div>
+            <div class="service-card">
+                <h3>Настройка ПО</h3>
+                <p>Установка ОС, драйверов, антивируса и программ.</p>
+            </div>
+            <div class="service-card">
+                <h3>Компьютерные сети</h3>
+                <p>Проектирование, монтаж и настройка локальных сетей.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="catalog" class="section section--gray">
+    <div class="container">
+        <h2>Каталог товаров</h2>
+
+        <div class="filter">
+            <button class="filter__btn active" data-category="all">Все</button>
+            <button class="filter__btn" data-category="laptop">Ноутбуки</button>
+            <button class="filter__btn" data-category="desktop">ПК</button>
+            <button class="filter__btn" data-category="monitor">Мониторы</button>
+            <button class="filter__btn" data-category="accessory">Аксессуары</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+            <div class="product-card" data-category="laptop">
+                <h3>Ноутбук Office 15</h3>
+                <p>15.6", 16 ГБ ОЗУ, SSD 512 ГБ</p>
+                <span class="price">55 000 ₽</span>
+            </div>
+            <div class="product-card" data-category="desktop">
+                <h3>ПК Gaming X</h3>
+                <p>RTX, 32 ГБ ОЗУ, SSD 1 ТБ</p>
+                <span class="price">89 000 ₽</span>
+            </div>
+            <div class="product-card" data-category="monitor">
+                <h3>Монитор 24"</h3>
+                <p>IPS, 75 Гц, Full HD</p>
+                <span class="price">12 000 ₽</span>
+            </div>
+            <div class="product-card" data-category="accessory">
+                <h3>Клавиатура USB</h3>
+                <p>Мембранная, полноразмерная</p>
+                <span class="price">2 500 ₽</span>
+            </div>
+            <div class="product-card" data-category="accessory">
+                <h3>Роутер Wi-Fi</h3>
+                <p>2.4/5 ГГц, 4 антенны</p>
+                <span class="price">4 500 ₽</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="container">
+        <h2>О компании</h2>
+        <p>«ТехноСфера» — компьютерная компания, которая помогает частным клиентам и организациям подбирать, ремонтировать и настраивать технику. Мы работаем быстро, аккуратно и с гарантией.</p>
+        <ul class="features">
+            <li>Гарантия на работы</li>
+            <li>Выезд специалиста</li>
+            <li>Собственный склад комплектующих</li>
+            <li>Консультация перед покупкой</li>
+        </ul>
+    </div>
+</section>
+
+<section id="order" class="section section--gray">
+    <div class="container">
+        <h2>Оформить заказ</h2>
+
+        <form id="orderForm" class="order-form" novalidate>
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                <span class="error" id="phoneError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="product">Товар / услуга *</label>
+                <select id="product" name="product" required>
+                    <option value="">— выберите —</option>
+                    <option value="55000">Ноутбук Office 15 — 55 000 ₽</option>
+                    <option value="89000">ПК Gaming X — 89 000 ₽</option>
+                    <option value="12000">Монитор 24" — 12 000 ₽</option>
+                    <option value="2500">Клавиатура USB — 2 500 ₽</option>
+                    <option value="4500">Роутер Wi-Fi — 4 500 ₽</option>
+                    <option value="3000">Ремонт / диагностика — от 3 000 ₽</option>
+                </select>
+                <span class="error" id="productError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Количество</label>
+                <input type="number" id="quantity" name="quantity" min="1" value="1">
+            </div>
+
+            <div class="form-group">
+                <label>Итого:</label>
+                <span id="total">0</span> ₽
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" name="comment" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Отправить заказ</button>
+            <p id="formMessage" class="form-message"></p>
+        </form>
+    </div>
+</section>
+
+<section id="contacts" class="section">
+    <div class="container">
+        <h2>Контакты</h2>
+        <p>Адрес: г. Черкесск, ул. Техническая, 5</p>
+        <p>Телефон: <a href="tel:+78001234567">+7 (800) 123-45-67</a></p>
+        <p>Email: <a href="mailto:info@technosphere.ru">info@technosphere.ru</a></p>
+
+        <div class="map">
+            <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=41.70%2C44.20%2C41.75%2C44.25&layer=mapnik"
+                width="100%"
+                height="300"
+                frameborder="0">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; <span id="year"></span> ТехноСфера. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
